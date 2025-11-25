@@ -1,0 +1,19 @@
+import { readFile } from 'fs/promises';
+import { join } from 'path';
+
+export async function GET() {
+  try {
+    const swPath = join(process.cwd(), 'public', 'sw.js');
+    const swContent = await readFile(swPath, 'utf-8');
+    
+    return new Response(swContent, {
+      headers: {
+        'Content-Type': 'application/javascript',
+        'Service-Worker-Allowed': '/'
+      }
+    });
+  } catch (error) {
+    return new Response('Service worker not found', { status: 404 });
+  }
+}
+

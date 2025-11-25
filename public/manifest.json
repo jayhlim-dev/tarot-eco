@@ -1,0 +1,43 @@
+{
+  "name": "Tarot Eco",
+  "short_name": "Tarot Eco",
+  "description": "Discover guidance and insight through the ancient wisdom of tarot cards",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#9333ea",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "entertainment"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Daily Card",
+      "short_name": "Daily",
+      "description": "Draw your daily tarot card",
+      "url": "/daily",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Monthly Card",
+      "short_name": "Monthly",
+      "description": "Draw your monthly tarot card",
+      "url": "/monthly",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
+

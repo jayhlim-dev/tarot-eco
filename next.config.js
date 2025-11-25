@@ -2,6 +2,16 @@
 const nextConfig = {
   reactCompiler: true,
   
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'via.placeholder.com',
+      },
+    ],
+    unoptimized: false,
+  },
+  
   redirects() {
     return [
       {
