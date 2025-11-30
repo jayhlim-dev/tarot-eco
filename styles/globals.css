@@ -24,6 +24,14 @@
     --bg-secondary: #f9fafb;
     --text-primary: #111827;
     --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+    --card-bg: #ffffff;
+    --card-border: #e5e7eb;
+}
+
+.light body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
 }
 
 /* Theme: Dark */
@@ -32,6 +40,14 @@
     --bg-secondary: #1e293b;
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+}
+
+.dark body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
 }
 
 /* Theme: Mystic */
@@ -40,6 +56,9 @@
     --bg-secondary: #2d1b4e;
     --text-primary: #f3e8ff;
     --text-secondary: #c4b5fd;
+    --border-color: #4c1d95;
+    --card-bg: #2d1b4e;
+    --card-border: #4c1d95;
 }
 
 .mystic body {
@@ -68,24 +87,36 @@
 }
 
 @layer base {
+    body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
     h1 {
         @apply text-4xl font-bold tracking-tight sm:text-5xl;
+        color: var(--text-primary);
     }
 
     h2 {
         @apply text-2xl font-bold sm:text-3xl;
+        color: var(--text-primary);
     }
 
     h3 {
         @apply text-xl font-bold;
+        color: var(--text-primary);
     }
 
     a:not(.btn) {
         @apply underline transition hover:opacity-80;
+        color: var(--text-primary);
     }
 
     :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-neutral-900 text-yellow-200;
+        @apply px-1 py-0.5 font-mono rounded;
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
         font-size: 0.9em;
     }
 }
@@ -116,6 +147,35 @@
     
     .scrollbar-hide::-webkit-scrollbar {
         display: none;
+    }
+    
+    /* Theme utility classes */
+    .theme-bg-primary {
+        background-color: var(--bg-primary);
+    }
+    
+    .theme-bg-secondary {
+        background-color: var(--bg-secondary);
+    }
+    
+    .theme-text-primary {
+        color: var(--text-primary);
+    }
+    
+    .theme-text-secondary {
+        color: var(--text-secondary);
+    }
+    
+    .theme-border {
+        border-color: var(--border-color);
+    }
+    
+    .theme-card-bg {
+        background-color: var(--card-bg);
+    }
+    
+    .theme-card-border {
+        border-color: var(--card-border);
     }
 
     .btn {

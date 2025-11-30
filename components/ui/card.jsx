@@ -6,10 +6,13 @@ export function Card({ className, children, ...props }) {
   return (
     <div
       className={cn(
-        'rounded-xl border border-gray-200 dark:border-gray-800',
-        'bg-white dark:bg-gray-900 shadow-lg',
+        'rounded-xl border shadow-lg theme-card-bg theme-card-border',
         className
       )}
+      style={{
+        backgroundColor: 'var(--card-bg)',
+        borderColor: 'var(--card-border)'
+      }}
       {...props}
     >
       {children}
@@ -35,7 +38,11 @@ export function CardTitle({ className, children, ...props }) {
 
 export function CardDescription({ className, children, ...props }) {
   return (
-    <p className={cn('text-sm text-gray-500 dark:text-gray-400', className)} {...props}>
+    <p 
+      className={cn('text-sm theme-text-secondary', className)} 
+      style={{ color: 'var(--text-secondary)' }}
+      {...props}
+    >
       {children}
     </p>
   );

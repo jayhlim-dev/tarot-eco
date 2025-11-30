@@ -36,17 +36,17 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="theme-color" content="#0f172a" />
       </head>
-      <body className="antialiased min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors">
+      <body className="antialiased min-h-screen transition-colors">
         <ThemeProvider>
           <div className="flex flex-col min-h-screen">
             <Navigation />
             <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-8">
               {children}
             </main>
-            <footer className="border-t border-gray-200 dark:border-gray-800 mt-12 py-6">
+            <footer className="border-t mt-12 py-6 theme-border">
               <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm theme-text-secondary">
                     © {new Date().getFullYear()} Tarot Eco. All rights reserved.
                   </p>
                   <ThemeSwitcher />

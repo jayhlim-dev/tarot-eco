@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -16,9 +17,39 @@ const navItems = [
 
 export function Navigation() {
   const pathname = usePathname();
+  const [isDark, setIsDark] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  
+  useEffect(() => {
+    setMounted(true);
+    const checkTheme = () => {
+      if (typeof window !== 'undefined') {
+        const root = document.documentElement;
+        setIsDark(root.classList.contains('dark') || root.classList.contains('mystic'));
+      }
+    };
+    checkTheme();
+    
+    // Watch for theme changes
+    const observer = new MutationObserver(checkTheme);
+    if (typeof window !== 'undefined') {
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class']
+      });
+    }
+    
+    return () => observer.disconnect();
+  }, []);
   
   return (
-    <nav className="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm sticky top-0 z-50">
+    <nav 
+      className="border-b backdrop-blur-sm sticky top-0 z-50 theme-border"
+      style={{
+        backgroundColor: 'color-mix(in srgb, var(--bg-primary) 80%, transparent)',
+        borderColor: 'var(--border-color)'
+      }}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2 font-bold text-xl">
@@ -40,9 +71,17 @@ export function Navigation() {
                   className={cn(
                     'flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300'
-                      : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                      ? 'text-purple-700'
+                      : 'theme-text-secondary hover:opacity-80'
                   )}
+                  style={{
+                    color: isActive ? undefined : 'var(--text-secondary)',
+                    backgroundColor: isActive 
+                      ? (mounted && isDark
+                          ? 'rgba(147, 51, 234, 0.2)' 
+                          : 'rgba(147, 51, 234, 0.1)')
+                      : 'transparent'
+                  }}
                 >
                   <Icon className="w-4 h-4" />
                   <span className="hidden sm:inline">{item.label}</span>
